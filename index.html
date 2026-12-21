@@ -79,6 +79,20 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
 .voicebar button{pointer-events:auto;flex:1;max-width:290px;border-radius:999px;padding:10px;font-size:13px;font-weight:800;border:2px solid var(--p);background:var(--card);color:var(--p);cursor:pointer;box-shadow:0 4px 14px rgba(10,74,107,.15)}
 .voicebar button:first-child{background:var(--p);color:#fff}
 @media(min-width:820px){.grid{grid-template-columns:repeat(3,1fr)}.nav{justify-content:center;gap:10px}.nav button{flex:0 0 120px}}
+.chatfab{position:fixed;bottom:150px;left:14px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0f9b6c,#0b6e4d);color:#fff;font-size:25px;border:3px solid var(--card);cursor:pointer;z-index:52;box-shadow:0 6px 18px rgba(11,110,77,.45)}
+.chatpanel{position:fixed;inset:auto 0 0 0;height:78vh;background:var(--card);border-radius:24px 24px 0 0;z-index:70;display:none;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.chatpanel.on{display:flex}
+.chathead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:800}
+.chathead button{margin-inline-start:auto;border:0;background:none;font-size:22px;cursor:pointer}
+.chatlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-line;line-height:1.8}
+.bubble.u{align-self:flex-start;background:#0f9b6c;color:#fff;border-bottom-right-radius:4px}
+.bubble.b{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chips{display:flex;gap:6px;overflow:auto;padding:8px 12px;border-top:1px solid var(--line)}
+.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:20px;padding:6px 11px;font-size:12px;cursor:pointer}
+.chatform{display:flex;gap:6px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.chatform input{flex:1;margin:0}
+.chatform button{border:0;border-radius:14px;background:#0f9b6c;color:#fff;font-weight:800;padding:0 18px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -114,18 +128,16 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
  <h2>الأنظمة</h2>
  <div id="groups"></div>
  <div class="card"><h3>🗺️ مراحل التنفيذ حسب الوثيقة</h3>
-  <p class="sub"><b>الأولى — التأسيس:</b> قاعدة بيانات، صلاحيات، لوحة إدارة، محاسبة، موارد بشرية، حضور، مشتريات، أرشفة.</p>
-  <p class="sub"><b>الثانية — الرعاية والتنمية:</b> مستفيدات، حالات، مشاريع، متبرعون، مخازن وأصول ونقل.</p>
-  <p class="sub"><b>الثالثة — التعليم:</b> مدارس، أولياء أمور، مكتبة ميسرة، اختبارات، برايل.</p>
-  <p class="sub"><b>الرابعة — التمكين الذكي:</b> تطبيق الكفيفات، مساعد صوتي، رؤية وقراءة، تدريب وتوظيف وذكاء اصطناعي.</p>
+  <p class="sub"><b>الأولى — التأسيس:</b> قاعدة البيانات، الصلاحيات، لوحة الإدارة، المالية، الموارد البشرية، المشتريات، الأرشفة.</p>
+  <p class="sub"><b>الثانية — البرامج والرعاية:</b> المستفيدون والأسر، المشاريع، المانحون، المخازن والأصول، النقل.</p>
+  <p class="sub"><b>الثالثة — القطاعات:</b> التعليم، الصحة والتغذية، المياه والإصحاح، الحماية والصون، الأمن الغذائي وسبل العيش.</p>
+  <p class="sub"><b>الرابعة — التمكين الذكي:</b> المتابعة والتقييم والمساءلة، البوابات الخارجية، المساعد الذكي، التقارير والبيانات.</p>
  </div>
  <div class="card"><h3>🔒 الأمن والإتاحة الرقمية</h3>
-  <p class="sub">صلاحيات حسب الدور والفرع، سجل تدقيق، حماية خاصة لبيانات الطالبات والقاصرات والملفات الصحية والنفسية، ولا تُظهر بيانات المستفيدات للمتبرعين.</p>
-  <p class="sub">TalkBack و VoiceOver، أسماء واضحة لكل زر، تباين عالٍ، تكبير خط، تنبيهات صوتية، وعدم قراءة البيانات الحساسة بصوت مرتفع تلقائيًا.</p>
+  <p class="sub">صلاحيات حسب الدور والمكتب والمشروع، سجل تدقيق لكل عملية، حماية خاصة لبيانات الأطفال والملفات الصحية وبلاغات الصون، ولا تُظهر بيانات المستفيدين للمتبرعين.</p>
+  <p class="sub">أسماء واضحة لكل زر، تباين عالٍ، تكبير خط، وضع ليلي، ويعمل التطبيق بدون إنترنت.</p>
  </div>
- <div class="card"><h3>🔊 المساعد الصوتي</h3><button class="btn btn3" onclick="readHome()">اسمع ملخص اللوحة</button>
-  <button class="btn btn2" onclick="backup()">⬇️ نسخة احتياطية</button>
-  <p class="sub" style="margin-top:8px">عبس الذكية v1.0 — تطوير كريتيف ميديا</p></div>
+ <div class="card"><p class="sub" style="margin-top:8px">عبس الذكية v1.0 — تطوير كريتيف ميديا</p></div>
 </section>
 <section id="p-systems" class="page">
  <button class="btn btn2 btn-sm" onclick="openP('home')">↩ رجوع للوحة</button>
@@ -157,12 +169,13 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
  <div class="card"><h3>حسابي</h3><p class="sub" id="meRole"></p>
   <button class="btn btn2" onclick="logout()">تسجيل الخروج</button></div>
  <div class="card"><h3>عن المنظومة</h3><p class="sub">عبس الذكية — الإصدار 1.0 · تطوير كريتيف ميديا</p>
-  <p class="sub">منظومة رقمية متكاملة لمنظمة عبس التنموية للمرأة والطفل (ADO): الإدارة والحوكمة والمحاسبة والمشتريات والتعليم والرعاية والتمكين. نسخة تجريبية للعرض ببيانات افتراضية.</p></div>
+  <p class="sub">منظومة رقمية متكاملة لمنظمة عبس التنموية للمرأة والطفل (ADO): الإدارة والحوكمة والمالية والمشتريات والتعليم والصحة والحماية والمياه والأمن الغذائي والمتابعة والمانحون. نسخة تجريبية للعرض ببيانات افتراضية.</p></div>
 </section>
 </main>
-<div class="voicebar"><button onclick="voiceAssistant()" aria-label="المساعد الصوتي">🎤 المساعد الصوتي</button><button onclick="blindMode()" aria-label="وضع الكفيفة">♿ وضع الكفيفة</button></div>
 <button class="fab" id="fab" aria-label="إضافة سريعة">+</button>
 <nav class="nav" id="nav"></nav>
+<button class="chatfab" id="chatfab" onclick="chatOpen()" aria-label="المساعد الذكي">💬</button>
+<div class="chatpanel" id="chatpanel"><div class="chathead">🤖 المساعد الذكي <button onclick="chatClose()" aria-label="إغلاق">✕</button></div><div class="chatlog" id="chatlog"></div><div class="chips" id="chips"></div><div class="chatform"><input id="chatin" placeholder="اسأل عن المشاريع، الميزانية، المخزون…" onkeydown="if(event.key==='Enter')chatSend()"><button onclick="chatSend()">إرسال</button></div></div>
 <div class="sheet" id="sheet"><div class="sheetbox"><h3>إضافة إلى…</h3><div id="sheetList"></div></div></div>
 </div>
 <script>
@@ -582,7 +595,7 @@ function voiceAssistant(){
  };
  r.onerror=()=>toast('تعذر الإدخال الصوتي');r.start();
 }
-function blindMode(){document.body.classList.add('big');speak('تم تفعيل وضع الكفيفة. كل الأزرار تُقرأ بصوت واضح، وزاد حجم الخط.');toast('وضع الكفيفة مفعّل')}
+function blindMode(){document.body.classList.add('big');speak('تم تفعيل الإتاحة. كل الأزرار تُقرأ بصوت واضح، وزاد حجم الخط.');toast('الإتاحة مفعّل')}
 function renderNotifs(){document.getElementById('notifList').innerHTML=db.notifs.map(n=>`<div class="row"><div class="g"><b>${n.t}</b><small>${n.date} — ${n.d}</small></div></div>`).join('')||'<p class="sub">لا إشعارات</p>'}
 function toggleBig(){document.body.classList.toggle('big');toast('تم تغيير حجم الخط')}
 function toggleDark(){document.body.classList.toggle('dark');toast('تم تغيير الوضع')}
@@ -593,7 +606,21 @@ function exportCsv(id){const m=M[id];csvOut(m.t,[m.f.map(x=>x[0]),...(db[id]||[]
 function printReport(id){
  const m=M[id];const w=window.open('','_blank');
  const rows=(db[id]||[]).map(r=>'<tr>'+r.map(c=>`<td>${String(c??'')}</td>`).join('')+'</tr>').join('');
- w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${m.t}</title><style>body{font-family:Tahoma;padding:26px;color:#0a2433}h1{color:#0b6fa8;font-size:18px;margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}th,td{border:1px solid #9cc7dd;padding:6px;text-align:right}th{background:#1e9bd7;color:#fff}.h{display:flex;align-items:center;gap:10px;border-bottom:3px solid #1e9bd7;padding-bottom:8px}img{width:64px}.f{margin-top:18px;font-size:12px;color:#526b7a}</style><body><div class="h"><img src="icon-512.png"><div><h1>منظمة عبس التنموية للمرأة والطفل — ADO</h1><div>${m.t}</div></div></div><table><tr>${m.f.map(x=>`<th>${x[0]}</th>`).join('')}</tr>${rows||'<tr><td colspan="9">لا توجد بيانات</td></tr>'}</table><div class="f">تاريخ التقرير: ${new Date().toLocaleDateString('ar-YE')} — عبس الذكية 1.0 · تطوير كريتيف ميديا</div><br><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></body></html>`);w.document.close();toast('جهز التقرير — اطبع أو احفظ PDF')
+ w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${m.t}</title><style>body{font-family:Tahoma;padding:26px;color:#0a2433}h1{color:#0b6fa8;font-size:18px;margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}th,td{border:1px solid #9cc7dd;padding:6px;text-align:right}th{background:#1e9bd7;color:#fff}.h{display:flex;align-items:center;gap:10px;border-bottom:3px solid #1e9bd7;padding-bottom:8px}img{width:64px}.f{margin-top:18px;font-size:12px;color:#526b7a}.chatfab{position:fixed;bottom:150px;left:14px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0f9b6c,#0b6e4d);color:#fff;font-size:25px;border:3px solid var(--card);cursor:pointer;z-index:52;box-shadow:0 6px 18px rgba(11,110,77,.45)}
+.chatpanel{position:fixed;inset:auto 0 0 0;height:78vh;background:var(--card);border-radius:24px 24px 0 0;z-index:70;display:none;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.chatpanel.on{display:flex}
+.chathead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:800}
+.chathead button{margin-inline-start:auto;border:0;background:none;font-size:22px;cursor:pointer}
+.chatlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-line;line-height:1.8}
+.bubble.u{align-self:flex-start;background:#0f9b6c;color:#fff;border-bottom-right-radius:4px}
+.bubble.b{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chips{display:flex;gap:6px;overflow:auto;padding:8px 12px;border-top:1px solid var(--line)}
+.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:20px;padding:6px 11px;font-size:12px;cursor:pointer}
+.chatform{display:flex;gap:6px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.chatform input{flex:1;margin:0}
+.chatform button{border:0;border-radius:14px;background:#0f9b6c;color:#fff;font-weight:800;padding:0 18px;cursor:pointer}
+</style><body><div class="h"><img src="icon-512.png"><div><h1>منظمة عبس التنموية للمرأة والطفل — ADO</h1><div>${m.t}</div></div></div><table><tr>${m.f.map(x=>`<th>${x[0]}</th>`).join('')}</tr>${rows||'<tr><td colspan="9">لا توجد بيانات</td></tr>'}</table><div class="f">تاريخ التقرير: ${new Date().toLocaleDateString('ar-YE')} — عبس الذكية 1.0 · تطوير كريتيف ميديا</div><br><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></body></html>`);w.document.close();toast('جهز التقرير — اطبع أو احفظ PDF')
 }
 function printDonorReport(){
  const i=+((document.getElementById('drSel')||{}).value||0);const r=(db.donor_reports||[])[i]||[];
@@ -601,7 +628,21 @@ function printDonorReport(){
  const acts=(db.activities||[]).filter(a=>a[1]===r[2]);
  const ind=(db.indicators||[]).filter(x=>x[1]===r[2]);
  const w=window.open('','_blank');
- w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${r[0]||'تقرير'}</title><style>body{font-family:Tahoma;padding:30px;color:#0a2433}h1{color:#0f9b6c;font-size:20px;margin:2px 0}h2{font-size:16px;border-bottom:2px solid #0f9b6c;padding-bottom:6px;margin-top:22px}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}th,td{border:1px solid #9ed9c1;padding:7px;text-align:right}th{background:#0f9b6c;color:#fff}.h{display:flex;gap:12px;align-items:center;border-bottom:3px solid #0f9b6c;padding-bottom:10px}img{width:72px}.f{margin-top:26px;font-size:12px;color:#526b7a}</style><body>
+ w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${r[0]||'تقرير'}</title><style>body{font-family:Tahoma;padding:30px;color:#0a2433}h1{color:#0f9b6c;font-size:20px;margin:2px 0}h2{font-size:16px;border-bottom:2px solid #0f9b6c;padding-bottom:6px;margin-top:22px}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}th,td{border:1px solid #9ed9c1;padding:7px;text-align:right}th{background:#0f9b6c;color:#fff}.h{display:flex;gap:12px;align-items:center;border-bottom:3px solid #0f9b6c;padding-bottom:10px}img{width:72px}.f{margin-top:26px;font-size:12px;color:#526b7a}.chatfab{position:fixed;bottom:150px;left:14px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0f9b6c,#0b6e4d);color:#fff;font-size:25px;border:3px solid var(--card);cursor:pointer;z-index:52;box-shadow:0 6px 18px rgba(11,110,77,.45)}
+.chatpanel{position:fixed;inset:auto 0 0 0;height:78vh;background:var(--card);border-radius:24px 24px 0 0;z-index:70;display:none;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.chatpanel.on{display:flex}
+.chathead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:800}
+.chathead button{margin-inline-start:auto;border:0;background:none;font-size:22px;cursor:pointer}
+.chatlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-line;line-height:1.8}
+.bubble.u{align-self:flex-start;background:#0f9b6c;color:#fff;border-bottom-right-radius:4px}
+.bubble.b{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chips{display:flex;gap:6px;overflow:auto;padding:8px 12px;border-top:1px solid var(--line)}
+.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:20px;padding:6px 11px;font-size:12px;cursor:pointer}
+.chatform{display:flex;gap:6px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.chatform input{flex:1;margin:0}
+.chatform button{border:0;border-radius:14px;background:#0f9b6c;color:#fff;font-weight:800;padding:0 18px;cursor:pointer}
+</style><body>
  <div class="h"><img src="icon-512.png"><div><h1>منظمة عبس التنموية للمرأة والطفل (ADO)</h1><div>تأسست 1996 — صنعاء · عدن · الحديدة · حجة · ريمة · تعز</div></div></div>
  <h2>${r[0]||'تقرير المانح'}</h2>
  <table><tr><th>المانح</th><td>${r[1]||''}</td></tr><tr><th>المشروع</th><td>${r[2]||''}</td></tr><tr><th>نوع التقرير</th><td>${r[3]||''}</td></tr><tr><th>المحافظة</th><td>${p[3]||''}</td></tr><tr><th>القطاع</th><td>${p[2]||''}</td></tr><tr><th>قيمة المشروع</th><td>${p[8]||''} ${p[9]||''}</td></tr><tr><th>المستفيدون</th><td>${p[12]||''}</td></tr><tr><th>نسبة الإنجاز</th><td>${p[13]||''}</td></tr><tr><th>تاريخ التسليم</th><td>${r[6]||''}</td></tr></table>
@@ -675,6 +716,101 @@ function stReq(t,d){const date=new Date().toISOString().slice(0,10);db.notifs.un
 function emerg(){const date=new Date().toISOString().slice(0,10);db.emergency.unshift([(db.students[0]||['طالبة'])[0],'استغاثة','','الموقع مشترك بموافقة','',date,'الطالبة','جديد']);db.notifs.unshift({t:'🆘 استغاثة',d:'من '+(db.students[0]||['طالبة'])[0]+' — '+date,date:date});saveDb();speak('تم إرسال تنبيه الاستغاثة')}
 
 document.getElementById('sheet').onclick=e=>{if(e.target.id==='sheet')e.currentTarget.classList.remove('on')};
+
+/* ===== المساعد الذكي ===== */
+function chatOpen(){document.getElementById('chatpanel').classList.add('on');if(!document.getElementById('chatlog').children.length){chatBot('أهلاً '+ROLES[role][0]+'. اسألني عن المشاريع، المستفيدين، الميزانية، المخزون، الاعتمادات، أو اكتب «وش ناقص؟»');renderChips()}}
+function chatClose(){document.getElementById('chatpanel').classList.remove('on')}
+function bubble(t,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=t;const l=document.getElementById('chatlog');l.appendChild(d);l.scrollTop=l.scrollHeight}
+function chatBot(t){bubble(t,'b')}
+function chatUser(t){bubble(t,'u')}
+function renderChips(){
+ const qs={admin:['كم مشروع جاري؟','وش ناقص؟','ملخص الميزانية','المخزون المنخفض'],finance:['ملخص الميزانية','الاعتمادات المعلقة','إجمالي المصروفات'],prog:['كم مشروع جاري؟','ملخص حجة','الأنشطة'],me:[ 'وش ناقص؟','المؤشرات'],grants:['تقارير المانحين','المانحون'],health:['الحالات الصحية'],prot:['حالات الحماية'],edu:['المدارس'],field:['مهامي الميدانية']};
+ const list=['وش ناقص؟'].concat(qs[role]||['المشاريع','المستفيدون','المخزون']);
+ document.getElementById('chips').innerHTML=list.map(q=>`<button onclick="chatUser('${q}');chatAsk('${q}')">${q}</button>`).join('');
+}
+function chatSend(){const el=document.getElementById('chatin');const q=(el.value||'').trim();if(!q)return;el.value='';chatUser(q);chatAsk(q)}
+function noScope(){return 'هذا الموضوع خارج صلاحيتك في دورك الحالي ('+ROLES[role][0]+').'}
+function chatAsk(q){
+ const t=q.replace(/[؟?]/g,'').trim();
+ const scopeReq=(mod)=>{if(!can(mod))return true;return false};
+ const has=(...w)=>w.some(x=>t.includes(x));
+ let a='';
+ const govs=['صنعاء','عدن','الحديدة','حجة','ريمة','تعز','الضالع','مأرب'];
+ if(has('مشروع','المشاريع')){
+  if(scopeReq('projects'))return chatBot(noScope());
+  const g=govs.find(x=>t.includes(x));
+  let list=(db.projects||[]).filter(p=>!g||p[3]===g);
+  a='المشاريع'+(g?' في '+g:'')+': '+list.length+'\n'+list.slice(0,6).map(p=>`• ${p[1]} — ${p[2]} — ${p[3]} — ${p[13]||''} (${p[14]||''})`).join('\n');
+ }
+ else if(has('مستفيد','المستفيدين','المستفيدون')){
+  if(scopeReq('benef'))return chatBot(noScope());
+  a='عدد المستفيدين المسجلين: '+((db.benef||[]).length)+'\n'+ (db.benef||[]).slice(0,5).map(b=>'• '+(b[1]||b[0])+' — '+(b[4]||'')+' — '+(b[9]||'')).join('\n');
+ }
+ else if(has('ميزانية','الموازنة','المالية')){
+  if(scopeReq('budgets'))return chatBot(noScope());
+  const bd=db.budgets||[];const plan=bd.reduce((x,r)=>x+(+r[2]||0),0),act=bd.reduce((x,r)=>x+(+r[3]||0),0);
+  a='الميزانية: المخطط '+plan.toLocaleString()+' — الفعلي '+act.toLocaleString()+' — المتبقي '+(plan-act).toLocaleString()+' ('+Math.round(act/(plan||1)*100)+'%)';
+ }
+ else if(has('مصروف','المصروفات','الإيرادات')){
+  if(scopeReq('journal'))return chatBot(noScope());
+  const d=(db.journal||[]).reduce((x,r)=>x+(+r[5]||0),0),c=(db.journal||[]).reduce((x,r)=>x+(+r[7]||0),0);
+  a='القيود: مدين '+d.toLocaleString()+' — دائن '+c.toLocaleString();
+ }
+ else if(has('مخزون','المخازن')){
+  if(scopeReq('stock'))return chatBot(noScope());
+  const low=(db.stock||[]).filter(r=>(+r[3]||0)<=(+r[6]||0)||(+r[3]||0)<10);
+  a=(low.length?'أصناف منخفضة: '+low.length+'\n'+low.map(r=>'• '+r[0]+' — باقي '+r[3]).join('\n'):'المخزون جيد، لا أصناف منخفضة');
+ }
+ else if(has('اعتماد','الاعتمادات')){
+  if(scopeReq('approvals'))return chatBot(noScope());
+  const pend=(db.approvals||[]).filter(x=>String(x[6]).includes('انتظار'));
+  a=pend.length?'اعتمادات معلقة: '+pend.length+'\n'+pend.map(x=>'• '+x[0]+' — '+x[2]).join('\n'):'لا اعتمادات معلقة';
+ }
+ else if(has('حماية','الصون','بلاغ')){
+  if(scopeReq('prot_cases'))return chatBot(noScope());
+  const open=(db.prot_cases||[]).filter(x=>String(x[7]).includes('مفتوحة'));
+  a='حالات حماية مفتوحة: '+open.length+(open.length?'\n'+open.map(x=>'• '+x[0]+' — '+x[2]+' — '+x[4]).join('\n'):'');
+ }
+ else if(has('صحي','الحالات الصحية')){
+  if(scopeReq('health_cases'))return chatBot(noScope());
+  a='الحالات الصحية: '+((db.health_cases||[]).length)+'\n'+(db.health_cases||[]).slice(0,5).map(x=>'• '+(x[1]||x[0])+' — '+(x[2]||'')+' — '+(x[4]||'')).join('\n');
+ }
+ else if(has('مدرسة','المدارس','تعليم')){
+  if(scopeReq('schools'))return chatBot(noScope());
+  a='المدارس: '+((db.schools||[]).length)+'\n'+(db.schools||[]).map(x=>'• '+x[0]+' — '+x[1]+' — '+x[5]).join('\n');
+ }
+ else if(has('تقرير','المانحين','المانح')){
+  if(scopeReq('donor_reports'))return chatBot(noScope());
+  const rep=db.donor_reports||[];a='تقارير المانحين: '+rep.length+'\n'+rep.map(x=>'• '+x[0]+' — '+x[1]+' — '+x[5]).join('\n');
+ }
+ else if(has('ميداني','مهامي','مهام')){
+  if(scopeReq('field_tasks'))return chatBot(noScope());
+  const ft=(db.field_tasks||[]).filter(x=>!x[1]||x[1]===(db.staff[0]||[])[0]||true);
+  a='المهام الميدانية: '+ft.length+'\n'+ft.map(x=>'• '+x[0]+' — '+x[3]+' — '+x[5]).join('\n');
+ }
+ else if(has('مؤشر','المؤشرات')){
+  if(scopeReq('indicators'))return chatBot(noScope());
+  a='المؤشرات: '+((db.indicators||[]).length)+'\n'+(db.indicators||[]).map(x=>'• '+x[0]+' — هدف '+x[2]+' — منجز '+x[3]+' ('+x[6]+')').join('\n');
+ }
+ else if(has('وش ناقص','ملخص','تنبيه','اليوم')){
+  const al=[];
+  (db.budgets||[]).forEach(b=>{const p=(+b[3]||0)/(+b[2]||1)*100;if(p>95)al.push('⚠️ تجاوز الميزانية: '+b[0])});
+  (db.stock||[]).forEach(r=>{if((+r[3]||0)<=(+r[6]||0))al.push('📦 مخزون منخفض: '+r[0])});
+  (db.leaves||[]).forEach(l=>{if(String(l[6]).includes('انتظار'))al.push('🌴 إجازة معلقة: '+l[0])});
+  (db.approvals||[]).forEach(x=>{if(String(x[6]).includes('انتظار'))al.push('✅ اعتماد معلق: '+x[0])});
+  (db.tasks||[]).forEach(x=>{if(String(x[5]).includes('متأخرة'))al.push('⏰ مهمة متأخرة: '+x[0])});
+  (db.prot_cases||[]).forEach(x=>{if(String(x[7]).includes('مفتوحة'))al.push('🛡️ حالة حماية مفتوحة: '+x[0])});
+  a=al.length?'اللي محتاج انتباهك:\n'+al.join('\n'):'كل شيء تحت السيطرة: لا تنبيهات عاجلة.';
+ }
+ else if(has('Help','مساعدة','ساعدني','ايش تسوي')){
+  a='أقدر أساعدك في: المشاريع، المستفيدين، الميزانية والمصروفات، المخزون، الاعتمادات، حالات الحماية والصحة، المدارس، تقارير المانحين، المؤشرات، وملخص «وش ناقص».';
+ }
+ else{
+  a='ما فهمت السؤال بالضبط. جرّب: «كم مشروع جاري؟» أو «وش ناقص؟» أو «المخزون المنخفض».';
+ }
+ setTimeout(()=>chatBot(a),250);
+}
+
 document.getElementById('u').innerHTML=Object.keys(ROLES).map(k=>`<option value="${k}">${ROLES[k][0]}</option>`).join('');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
