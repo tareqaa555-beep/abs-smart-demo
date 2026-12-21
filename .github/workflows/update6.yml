@@ -1,0 +1,16 @@
+name: update6
+on: [push]
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sL https://github.com/tareqaa555-beep/abs-smart-demo/releases/download/v6/ado-smart.zip -o /tmp/a.zip && unzip -o /tmp/a.zip -x '.github/*'
+      - run: |
+          git config user.name bot
+          git config user.email bot@local
+          git add -A
+          git commit -m "v6 files" || true
+          git push
