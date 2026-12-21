@@ -114,18 +114,16 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
  <h2>الأنظمة</h2>
  <div id="groups"></div>
  <div class="card"><h3>🗺️ مراحل التنفيذ حسب الوثيقة</h3>
-  <p class="sub"><b>الأولى — التأسيس:</b> قاعدة بيانات، صلاحيات، لوحة إدارة، محاسبة، موارد بشرية، حضور، مشتريات، أرشفة.</p>
-  <p class="sub"><b>الثانية — الرعاية والتنمية:</b> مستفيدات، حالات، مشاريع، متبرعون، مخازن وأصول ونقل.</p>
-  <p class="sub"><b>الثالثة — التعليم:</b> مدارس، أولياء أمور، مكتبة ميسرة، اختبارات، برايل.</p>
-  <p class="sub"><b>الرابعة — التمكين الذكي:</b> تطبيق الكفيفات، مساعد صوتي، رؤية وقراءة، تدريب وتوظيف وذكاء اصطناعي.</p>
+  <p class="sub"><b>الأولى — التأسيس:</b> قاعدة البيانات، الصلاحيات، لوحة الإدارة، المالية، الموارد البشرية، المشتريات، الأرشفة.</p>
+  <p class="sub"><b>الثانية — البرامج والرعاية:</b> المستفيدون والأسر، المشاريع، المانحون، المخازن والأصول، النقل.</p>
+  <p class="sub"><b>الثالثة — القطاعات:</b> التعليم، الصحة والتغذية، المياه والإصحاح، الحماية والصون، الأمن الغذائي وسبل العيش.</p>
+  <p class="sub"><b>الرابعة — التمكين الذكي:</b> المتابعة والتقييم والمساءلة، البوابات الخارجية، المساعد الذكي، التقارير والبيانات.</p>
  </div>
  <div class="card"><h3>🔒 الأمن والإتاحة الرقمية</h3>
-  <p class="sub">صلاحيات حسب الدور والفرع، سجل تدقيق، حماية خاصة لبيانات الطالبات والقاصرات والملفات الصحية والنفسية، ولا تُظهر بيانات المستفيدات للمتبرعين.</p>
-  <p class="sub">TalkBack و VoiceOver، أسماء واضحة لكل زر، تباين عالٍ، تكبير خط، تنبيهات صوتية، وعدم قراءة البيانات الحساسة بصوت مرتفع تلقائيًا.</p>
+  <p class="sub">صلاحيات حسب الدور والمكتب والمشروع، سجل تدقيق لكل عملية، حماية خاصة لبيانات الأطفال والملفات الصحية وبلاغات الصون، ولا تُظهر بيانات المستفيدين للمتبرعين.</p>
+  <p class="sub">أسماء واضحة لكل زر، تباين عالٍ، تكبير خط، وضع ليلي، ويعمل التطبيق بدون إنترنت.</p>
  </div>
- <div class="card"><h3>🔊 المساعد الصوتي</h3><button class="btn btn3" onclick="readHome()">اسمع ملخص اللوحة</button>
-  <button class="btn btn2" onclick="backup()">⬇️ نسخة احتياطية</button>
-  <p class="sub" style="margin-top:8px">عبس الذكية v1.0 — تطوير كريتيف ميديا</p></div>
+ <div class="card"><p class="sub" style="margin-top:8px">عبس الذكية v1.0 — تطوير كريتيف ميديا</p></div>
 </section>
 <section id="p-systems" class="page">
  <button class="btn btn2 btn-sm" onclick="openP('home')">↩ رجوع للوحة</button>
@@ -157,10 +155,9 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
  <div class="card"><h3>حسابي</h3><p class="sub" id="meRole"></p>
   <button class="btn btn2" onclick="logout()">تسجيل الخروج</button></div>
  <div class="card"><h3>عن المنظومة</h3><p class="sub">عبس الذكية — الإصدار 1.0 · تطوير كريتيف ميديا</p>
-  <p class="sub">منظومة رقمية متكاملة لمنظمة عبس التنموية للمرأة والطفل (ADO): الإدارة والحوكمة والمحاسبة والمشتريات والتعليم والرعاية والتمكين. نسخة تجريبية للعرض ببيانات افتراضية.</p></div>
+  <p class="sub">منظومة رقمية متكاملة لمنظمة عبس التنموية للمرأة والطفل (ADO): الإدارة والحوكمة والمالية والمشتريات والتعليم والصحة والحماية والمياه والأمن الغذائي والمتابعة والمانحون. نسخة تجريبية للعرض ببيانات افتراضية.</p></div>
 </section>
 </main>
-<div class="voicebar"><button onclick="voiceAssistant()" aria-label="المساعد الصوتي">🎤 المساعد الصوتي</button><button onclick="blindMode()" aria-label="وضع الكفيفة">♿ وضع الكفيفة</button></div>
 <button class="fab" id="fab" aria-label="إضافة سريعة">+</button>
 <nav class="nav" id="nav"></nav>
 <div class="sheet" id="sheet"><div class="sheetbox"><h3>إضافة إلى…</h3><div id="sheetList"></div></div></div>
@@ -582,7 +579,7 @@ function voiceAssistant(){
  };
  r.onerror=()=>toast('تعذر الإدخال الصوتي');r.start();
 }
-function blindMode(){document.body.classList.add('big');speak('تم تفعيل وضع الكفيفة. كل الأزرار تُقرأ بصوت واضح، وزاد حجم الخط.');toast('وضع الكفيفة مفعّل')}
+function blindMode(){document.body.classList.add('big');speak('تم تفعيل الإتاحة. كل الأزرار تُقرأ بصوت واضح، وزاد حجم الخط.');toast('الإتاحة مفعّل')}
 function renderNotifs(){document.getElementById('notifList').innerHTML=db.notifs.map(n=>`<div class="row"><div class="g"><b>${n.t}</b><small>${n.date} — ${n.d}</small></div></div>`).join('')||'<p class="sub">لا إشعارات</p>'}
 function toggleBig(){document.body.classList.toggle('big');toast('تم تغيير حجم الخط')}
 function toggleDark(){document.body.classList.toggle('dark');toast('تم تغيير الوضع')}
