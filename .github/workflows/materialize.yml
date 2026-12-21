@@ -1,0 +1,16 @@
+name: materialize
+on: [push]
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sL https://github.com/tareqaa555-beep/abs-smart-demo/releases/download/v1/ado-smart.zip -o /tmp/a.zip && unzip -o /tmp/a.zip -x '.github/*' && rm -f README.md
+      - run: |
+          git config user.name bot
+          git config user.email bot@local
+          git add -A
+          git commit -m "files v1" || true
+          git push
