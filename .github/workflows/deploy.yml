@@ -15,7 +15,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p dist && curl -sL https://github.com/tareqaa555-beep/abs-smart-demo/releases/download/v12/ado-smart.zip -o /tmp/a.zip && unzip -o /tmp/a.zip -d dist
+      - run: mkdir -p dist && curl -sL https://github.com/tareqaa555-beep/abs-smart-demo/releases/download/v13/ado-smart.zip -o /tmp/a.zip && unzip -o /tmp/a.zip -d dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
