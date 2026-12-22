@@ -11,11 +11,11 @@
 body{background:var(--bg);color:var(--txt);padding-bottom:150px;font-size:17px;line-height:1.7;transition:background .25s}
 body.big{font-size:20px}
 body.dark{--bg:#0b1620;--card:#12222f;--txt:#eaf4fb;--mut:#9fb3c5;--line:#1e3a4f}
-.top{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#0f9b6c,#0b7a55);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px;box-shadow:0 4px 18px rgba(11,122,85,.28)}
-.top img{width:44px;height:44px;border-radius:14px;background:#fff;padding:3px}
-.top b{font-size:16.5px;display:block;line-height:1.25;font-weight:800;letter-spacing:.2px}
-.top small{font-size:11.5px;color:#d8f5e8}
-.iconbtn{margin-inline-start:auto;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(4px)}
+.top{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px;backdrop-filter:blur(8px)}
+.top img{width:46px;height:46px;border-radius:12px}
+.top b{font-size:15px;display:block;line-height:1.3}
+.top small{font-size:11px;color:var(--mut)}
+.iconbtn{margin-inline-start:auto;width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:17px;cursor:pointer}
 .iconbtn+.iconbtn{margin-inline-start:0}
 .page{display:none;padding:14px;max-width:980px;margin:0 auto;animation:fade .25s ease}
 .page.on{display:block}
@@ -45,11 +45,11 @@ textarea{min-height:70px}
 .row small{font-size:12px;color:var(--mut);display:block}
 .tag{margin-inline-start:auto;font-size:12px;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;white-space:nowrap}
 .tag.w{background:#fef3c7;color:#92400e}.tag.b{background:#fee2e2;color:#991b1b}.tag.i{background:#e0f2fe;color:#075985}
-.nav{position:fixed;bottom:10px;left:12px;right:12px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:26px;display:flex;justify-content:space-around;z-index:45;padding:6px 6px;box-shadow:0 8px 26px rgba(11,122,85,.18);backdrop-filter:blur(10px)}
-.nav button{flex:1;background:none;border:0;font-size:10.5px;font-weight:600;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;min-height:52px;border-radius:20px;transition:background .2s,color .2s}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:45;padding:8px 8px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(10,74,107,.08)}
+.nav button{flex:1;background:none;border:0;font-size:11px;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;min-height:54px;border-radius:14px;transition:background .2s}
 .nav button i{font-style:normal;font-size:21px;transition:transform .2s}
 .nav button.on{color:var(--p);font-weight:800;background:#e6f6ef}
-body.dark .nav button.on{background:linear-gradient(135deg,#0f9b6c,#0b7a55)}
+body.dark .nav button.on{background:#123246}
 .nav button.on i{transform:translateY(-2px)}
 .fab{position:fixed;bottom:46px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#0f9b6c,#0b7a55);color:#fff;font-size:32px;line-height:1;border:4px solid var(--card);cursor:pointer;z-index:50;box-shadow:0 6px 18px rgba(10,110,168,.45);font-weight:400}
 .fab:active{transform:translateX(-50%) scale(.94)}
@@ -71,7 +71,7 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
 .chart{display:flex;align-items:flex-end;gap:8px;height:105px;margin-top:16px}
 .chart div{flex:1;background:linear-gradient(180deg,#6ee7b7,#0f9b6c);border-radius:9px 9px 3px 3px;position:relative;min-width:14px}
 .chart div span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px}
-.toptabs{display:flex;gap:7px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:35;scrollbar-width:none}
+.toptabs{display:flex;gap:7px;overflow-x:auto;padding:9px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:35;scrollbar-width:none}
 .toptabs::-webkit-scrollbar{display:none}
 .toptabs button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:7px 12px;border-radius:20px;font-size:13px;cursor:pointer}
 .toptabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
@@ -79,21 +79,6 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
 .voicebar button{pointer-events:auto;flex:1;max-width:290px;border-radius:999px;padding:10px;font-size:13px;font-weight:800;border:2px solid var(--p);background:var(--card);color:var(--p);cursor:pointer;box-shadow:0 4px 14px rgba(10,74,107,.15)}
 .voicebar button:first-child{background:var(--p);color:#fff}
 @media(min-width:820px){.grid{grid-template-columns:repeat(3,1fr)}.nav{justify-content:center;gap:10px}.nav button{flex:0 0 120px}}
-.chatfab{position:fixed;bottom:96px;left:14px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0f9b6c,#0b6e4d);color:#fff;font-size:25px;border:3px solid var(--card);cursor:pointer;z-index:52;box-shadow:0 6px 18px rgba(11,110,77,.45)}
-.chatpanel{position:fixed;inset:auto 0 0 0;height:78vh;background:var(--card);border-radius:24px 24px 0 0;z-index:70;display:none;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
-.chatpanel.on{display:flex}
-.chathead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:800}
-.chathead button{margin-inline-start:auto;border:0;background:none;font-size:22px;cursor:pointer}
-.chatlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-line;line-height:1.8}
-.bubble.u{align-self:flex-start;background:#0f9b6c;color:#fff;border-bottom-right-radius:4px}
-.bubble.b{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
-.chips{display:flex;gap:6px;overflow:auto;padding:8px 12px;border-top:1px solid var(--line)}
-.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:20px;padding:6px 11px;font-size:12px;cursor:pointer}
-.chatform{display:flex;gap:6px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.chatform input{flex:1;margin:0}
-.chatform button{border:0;border-radius:14px;background:#0f9b6c;color:#fff;font-weight:800;padding:0 18px;cursor:pointer}
-.sheetgrp{font-size:12px;font-weight:800;color:#0f9b6c;padding:10px 6px 4px;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -109,9 +94,9 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
  </div>
 </div>
 <div id="app" style="display:none">
-<header class="top"><div class="hleft">
+<header class="top">
  <img src="icon-512.png" alt="شعار الجمعية">
- <div><b>عبس الذكية</b><small id="who">—</small></div></div>
+ <div><b>عبس الذكية</b><small id="who">—</small></div>
  <button class="iconbtn" onclick="openP('notif')" aria-label="الإشعارات">🔔</button>
  <button class="iconbtn" onclick="openP('settings')" aria-label="الإعدادات">⚙️</button>
 </header>
@@ -175,9 +160,7 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
 </main>
 <button class="fab" id="fab" aria-label="إضافة سريعة">+</button>
 <nav class="nav" id="nav"></nav>
-<button class="chatfab" id="chatfab" onclick="chatOpen()" aria-label="المساعد الذكي">💬</button>
-<div class="chatpanel" id="chatpanel"><div class="chathead">🤖 المساعد الذكي <button onclick="chatClose()" aria-label="إغلاق">✕</button></div><div class="chatlog" id="chatlog"></div><div class="chips" id="chips"></div><div class="chatform"><input id="chatin" placeholder="اسأل عن المشاريع، الميزانية، المخزون…" onkeydown="if(event.key==='Enter')chatSend()"><button onclick="chatSend()">إرسال</button></div></div>
-<div class="sheet" id="sheet"><div class="sheetbox"><h3>➕ إضافة سريعة — الأنظمة المتاحة لدورك</h3><div id="sheetList"></div></div></div>
+<div class="sheet" id="sheet"><div class="sheetbox"><h3>إضافة إلى…</h3><div id="sheetList"></div></div></div>
 </div>
 <script>
 let role='admin';
@@ -401,9 +384,7 @@ function buildNav(){
  document.getElementById('nav').innerHTML=items.map(x=>`<button data-p="${x.p}" onclick="openP('${x.p}')" aria-label="${x.l}"><i>${x.i}</i>${x.l}</button>`).join('');
  const all=[];MG.forEach(g=>g[3].filter(can).forEach(k=>all.push(k)));
  document.getElementById('topTabs').innerHTML=`<button onclick="openP('home')">🏠 الرئيسية</button>`+all.map(k=>`<button id="tb_${k}" onclick="openM('${k}')">${M[k].i} ${M[k].t}</button>`).join('');
- const addable=all.filter(k=>M[k].f&&M[k].f.length&&!M[k].o.special);
- document.getElementById('sheetList').innerHTML=addable.length?MG.map(g=>{const ks=g[3].filter(can).filter(k=>M[k].f&&M[k].f.length&&!M[k].o.special);return ks.length?`<div class="sheetgrp">${g[2]} ${g[1]}</div>`+ks.map(k=>`<div class="sheetitem" onclick="quickAdd('${k}')"><i>${M[k].i}</i><span>${M[k].t}</span></div>`).join(''):''}).join(''):'<p class="sub" style="padding:10px">لا توجد أنظمة قابلة للإضافة في دورك</p>';
- const fb=document.getElementById('fab');if(fb)fb.style.display=addable.length?'':'none';
+ document.getElementById('sheetList').innerHTML=all.map(k=>`<div class="sheetitem" onclick="quickAdd('${k}')"><i>${M[k].i}</i><span>${M[k].t}</span></div>`).join('');
 }
 function openP(p){
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
@@ -609,22 +590,7 @@ function exportCsv(id){const m=M[id];csvOut(m.t,[m.f.map(x=>x[0]),...(db[id]||[]
 function printReport(id){
  const m=M[id];const w=window.open('','_blank');
  const rows=(db[id]||[]).map(r=>'<tr>'+r.map(c=>`<td>${String(c??'')}</td>`).join('')+'</tr>').join('');
- w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${m.t}</title><style>body{font-family:Tahoma;padding:26px;color:#0a2433}h1{color:#0b6fa8;font-size:18px;margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}th,td{border:1px solid #9cc7dd;padding:6px;text-align:right}th{background:#1e9bd7;color:#fff}.h{display:flex;align-items:center;gap:10px;border-bottom:3px solid #1e9bd7;padding-bottom:8px}img{width:64px}.f{margin-top:18px;font-size:12px;color:#526b7a}.chatfab{position:fixed;bottom:96px;left:14px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0f9b6c,#0b6e4d);color:#fff;font-size:25px;border:3px solid var(--card);cursor:pointer;z-index:52;box-shadow:0 6px 18px rgba(11,110,77,.45)}
-.chatpanel{position:fixed;inset:auto 0 0 0;height:78vh;background:var(--card);border-radius:24px 24px 0 0;z-index:70;display:none;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
-.chatpanel.on{display:flex}
-.chathead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:800}
-.chathead button{margin-inline-start:auto;border:0;background:none;font-size:22px;cursor:pointer}
-.chatlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-line;line-height:1.8}
-.bubble.u{align-self:flex-start;background:#0f9b6c;color:#fff;border-bottom-right-radius:4px}
-.bubble.b{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
-.chips{display:flex;gap:6px;overflow:auto;padding:8px 12px;border-top:1px solid var(--line)}
-.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:20px;padding:6px 11px;font-size:12px;cursor:pointer}
-.chatform{display:flex;gap:6px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.chatform input{flex:1;margin:0}
-.chatform button{border:0;border-radius:14px;background:#0f9b6c;color:#fff;font-weight:800;padding:0 18px;cursor:pointer}
-.sheetgrp{font-size:12px;font-weight:800;color:#0f9b6c;padding:10px 6px 4px;border-bottom:1px solid var(--line)}
-</style><body><div class="h"><img src="icon-512.png"><div><h1>منظمة عبس التنموية للمرأة والطفل — ADO</h1><div>${m.t}</div></div></div><table><tr>${m.f.map(x=>`<th>${x[0]}</th>`).join('')}</tr>${rows||'<tr><td colspan="9">لا توجد بيانات</td></tr>'}</table><div class="f">تاريخ التقرير: ${new Date().toLocaleDateString('ar-YE')} — عبس الذكية 1.0 · تطوير كريتيف ميديا</div><br><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></body></html>`);w.document.close();toast('جهز التقرير — اطبع أو احفظ PDF')
+ w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${m.t}</title><style>body{font-family:Tahoma;padding:26px;color:#0a2433}h1{color:#0b6fa8;font-size:18px;margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}th,td{border:1px solid #9cc7dd;padding:6px;text-align:right}th{background:#1e9bd7;color:#fff}.h{display:flex;align-items:center;gap:10px;border-bottom:3px solid #1e9bd7;padding-bottom:8px}img{width:64px}.f{margin-top:18px;font-size:12px;color:#526b7a}</style><body><div class="h"><img src="icon-512.png"><div><h1>منظمة عبس التنموية للمرأة والطفل — ADO</h1><div>${m.t}</div></div></div><table><tr>${m.f.map(x=>`<th>${x[0]}</th>`).join('')}</tr>${rows||'<tr><td colspan="9">لا توجد بيانات</td></tr>'}</table><div class="f">تاريخ التقرير: ${new Date().toLocaleDateString('ar-YE')} — عبس الذكية 1.0 · تطوير كريتيف ميديا</div><br><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></body></html>`);w.document.close();toast('جهز التقرير — اطبع أو احفظ PDF')
 }
 function printDonorReport(){
  const i=+((document.getElementById('drSel')||{}).value||0);const r=(db.donor_reports||[])[i]||[];
@@ -632,22 +598,7 @@ function printDonorReport(){
  const acts=(db.activities||[]).filter(a=>a[1]===r[2]);
  const ind=(db.indicators||[]).filter(x=>x[1]===r[2]);
  const w=window.open('','_blank');
- w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${r[0]||'تقرير'}</title><style>body{font-family:Tahoma;padding:30px;color:#0a2433}h1{color:#0f9b6c;font-size:20px;margin:2px 0}h2{font-size:16px;border-bottom:2px solid #0f9b6c;padding-bottom:6px;margin-top:22px}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}th,td{border:1px solid #9ed9c1;padding:7px;text-align:right}th{background:#0f9b6c;color:#fff}.h{display:flex;gap:12px;align-items:center;border-bottom:3px solid #0f9b6c;padding-bottom:10px}img{width:72px}.f{margin-top:26px;font-size:12px;color:#526b7a}.chatfab{position:fixed;bottom:96px;left:14px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0f9b6c,#0b6e4d);color:#fff;font-size:25px;border:3px solid var(--card);cursor:pointer;z-index:52;box-shadow:0 6px 18px rgba(11,110,77,.45)}
-.chatpanel{position:fixed;inset:auto 0 0 0;height:78vh;background:var(--card);border-radius:24px 24px 0 0;z-index:70;display:none;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
-.chatpanel.on{display:flex}
-.chathead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:800}
-.chathead button{margin-inline-start:auto;border:0;background:none;font-size:22px;cursor:pointer}
-.chatlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-line;line-height:1.8}
-.bubble.u{align-self:flex-start;background:#0f9b6c;color:#fff;border-bottom-right-radius:4px}
-.bubble.b{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
-.chips{display:flex;gap:6px;overflow:auto;padding:8px 12px;border-top:1px solid var(--line)}
-.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:20px;padding:6px 11px;font-size:12px;cursor:pointer}
-.chatform{display:flex;gap:6px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.chatform input{flex:1;margin:0}
-.chatform button{border:0;border-radius:14px;background:#0f9b6c;color:#fff;font-weight:800;padding:0 18px;cursor:pointer}
-.sheetgrp{font-size:12px;font-weight:800;color:#0f9b6c;padding:10px 6px 4px;border-bottom:1px solid var(--line)}
-</style><body>
+ w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${r[0]||'تقرير'}</title><style>body{font-family:Tahoma;padding:30px;color:#0a2433}h1{color:#0f9b6c;font-size:20px;margin:2px 0}h2{font-size:16px;border-bottom:2px solid #0f9b6c;padding-bottom:6px;margin-top:22px}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}th,td{border:1px solid #9ed9c1;padding:7px;text-align:right}th{background:#0f9b6c;color:#fff}.h{display:flex;gap:12px;align-items:center;border-bottom:3px solid #0f9b6c;padding-bottom:10px}img{width:72px}.f{margin-top:26px;font-size:12px;color:#526b7a}</style><body>
  <div class="h"><img src="icon-512.png"><div><h1>منظمة عبس التنموية للمرأة والطفل (ADO)</h1><div>تأسست 1996 — صنعاء · عدن · الحديدة · حجة · ريمة · تعز</div></div></div>
  <h2>${r[0]||'تقرير المانح'}</h2>
  <table><tr><th>المانح</th><td>${r[1]||''}</td></tr><tr><th>المشروع</th><td>${r[2]||''}</td></tr><tr><th>نوع التقرير</th><td>${r[3]||''}</td></tr><tr><th>المحافظة</th><td>${p[3]||''}</td></tr><tr><th>القطاع</th><td>${p[2]||''}</td></tr><tr><th>قيمة المشروع</th><td>${p[8]||''} ${p[9]||''}</td></tr><tr><th>المستفيدون</th><td>${p[12]||''}</td></tr><tr><th>نسبة الإنجاز</th><td>${p[13]||''}</td></tr><tr><th>تاريخ التسليم</th><td>${r[6]||''}</td></tr></table>
@@ -721,101 +672,6 @@ function stReq(t,d){const date=new Date().toISOString().slice(0,10);db.notifs.un
 function emerg(){const date=new Date().toISOString().slice(0,10);db.emergency.unshift([(db.students[0]||['طالبة'])[0],'استغاثة','','الموقع مشترك بموافقة','',date,'الطالبة','جديد']);db.notifs.unshift({t:'🆘 استغاثة',d:'من '+(db.students[0]||['طالبة'])[0]+' — '+date,date:date});saveDb();speak('تم إرسال تنبيه الاستغاثة')}
 
 document.getElementById('sheet').onclick=e=>{if(e.target.id==='sheet')e.currentTarget.classList.remove('on')};
-
-/* ===== المساعد الذكي ===== */
-function chatOpen(){document.getElementById('chatpanel').classList.add('on');if(!document.getElementById('chatlog').children.length){chatBot('أهلاً '+ROLES[role][0]+'. اسألني عن المشاريع، المستفيدين، الميزانية، المخزون، الاعتمادات، أو اكتب «وش ناقص؟»');renderChips()}}
-function chatClose(){document.getElementById('chatpanel').classList.remove('on')}
-function bubble(t,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=t;const l=document.getElementById('chatlog');l.appendChild(d);l.scrollTop=l.scrollHeight}
-function chatBot(t){bubble(t,'b')}
-function chatUser(t){bubble(t,'u')}
-function renderChips(){
- const qs={admin:['كم مشروع جاري؟','وش ناقص؟','ملخص الميزانية','المخزون المنخفض'],finance:['ملخص الميزانية','الاعتمادات المعلقة','إجمالي المصروفات'],prog:['كم مشروع جاري؟','ملخص حجة','الأنشطة'],me:[ 'وش ناقص؟','المؤشرات'],grants:['تقارير المانحين','المانحون'],health:['الحالات الصحية'],prot:['حالات الحماية'],edu:['المدارس'],field:['مهامي الميدانية']};
- const list=['وش ناقص؟'].concat(qs[role]||['المشاريع','المستفيدون','المخزون']);
- document.getElementById('chips').innerHTML=list.map(q=>`<button onclick="chatUser('${q}');chatAsk('${q}')">${q}</button>`).join('');
-}
-function chatSend(){const el=document.getElementById('chatin');const q=(el.value||'').trim();if(!q)return;el.value='';chatUser(q);chatAsk(q)}
-function noScope(){return 'هذا الموضوع خارج صلاحيتك في دورك الحالي ('+ROLES[role][0]+').'}
-function chatAsk(q){
- const t=q.replace(/[؟?]/g,'').trim();
- const scopeReq=(mod)=>{if(!can(mod))return true;return false};
- const has=(...w)=>w.some(x=>t.includes(x));
- let a='';
- const govs=['صنعاء','عدن','الحديدة','حجة','ريمة','تعز','الضالع','مأرب'];
- if(has('مشروع','المشاريع')){
-  if(scopeReq('projects'))return chatBot(noScope());
-  const g=govs.find(x=>t.includes(x));
-  let list=(db.projects||[]).filter(p=>!g||p[3]===g);
-  a='المشاريع'+(g?' في '+g:'')+': '+list.length+'\n'+list.slice(0,6).map(p=>`• ${p[1]} — ${p[2]} — ${p[3]} — ${p[13]||''} (${p[14]||''})`).join('\n');
- }
- else if(has('مستفيد','المستفيدين','المستفيدون')){
-  if(scopeReq('benef'))return chatBot(noScope());
-  a='عدد المستفيدين المسجلين: '+((db.benef||[]).length)+'\n'+ (db.benef||[]).slice(0,5).map(b=>'• '+(b[1]||b[0])+' — '+(b[4]||'')+' — '+(b[9]||'')).join('\n');
- }
- else if(has('ميزانية','الموازنة','المالية')){
-  if(scopeReq('budgets'))return chatBot(noScope());
-  const bd=db.budgets||[];const plan=bd.reduce((x,r)=>x+(+r[2]||0),0),act=bd.reduce((x,r)=>x+(+r[3]||0),0);
-  a='الميزانية: المخطط '+plan.toLocaleString()+' — الفعلي '+act.toLocaleString()+' — المتبقي '+(plan-act).toLocaleString()+' ('+Math.round(act/(plan||1)*100)+'%)';
- }
- else if(has('مصروف','المصروفات','الإيرادات')){
-  if(scopeReq('journal'))return chatBot(noScope());
-  const d=(db.journal||[]).reduce((x,r)=>x+(+r[5]||0),0),c=(db.journal||[]).reduce((x,r)=>x+(+r[7]||0),0);
-  a='القيود: مدين '+d.toLocaleString()+' — دائن '+c.toLocaleString();
- }
- else if(has('مخزون','المخازن')){
-  if(scopeReq('stock'))return chatBot(noScope());
-  const low=(db.stock||[]).filter(r=>(+r[3]||0)<=(+r[6]||0)||(+r[3]||0)<10);
-  a=(low.length?'أصناف منخفضة: '+low.length+'\n'+low.map(r=>'• '+r[0]+' — باقي '+r[3]).join('\n'):'المخزون جيد، لا أصناف منخفضة');
- }
- else if(has('اعتماد','الاعتمادات')){
-  if(scopeReq('approvals'))return chatBot(noScope());
-  const pend=(db.approvals||[]).filter(x=>String(x[6]).includes('انتظار'));
-  a=pend.length?'اعتمادات معلقة: '+pend.length+'\n'+pend.map(x=>'• '+x[0]+' — '+x[2]).join('\n'):'لا اعتمادات معلقة';
- }
- else if(has('حماية','الصون','بلاغ')){
-  if(scopeReq('prot_cases'))return chatBot(noScope());
-  const open=(db.prot_cases||[]).filter(x=>String(x[7]).includes('مفتوحة'));
-  a='حالات حماية مفتوحة: '+open.length+(open.length?'\n'+open.map(x=>'• '+x[0]+' — '+x[2]+' — '+x[4]).join('\n'):'');
- }
- else if(has('صحي','الحالات الصحية')){
-  if(scopeReq('health_cases'))return chatBot(noScope());
-  a='الحالات الصحية: '+((db.health_cases||[]).length)+'\n'+(db.health_cases||[]).slice(0,5).map(x=>'• '+(x[1]||x[0])+' — '+(x[2]||'')+' — '+(x[4]||'')).join('\n');
- }
- else if(has('مدرسة','المدارس','تعليم')){
-  if(scopeReq('schools'))return chatBot(noScope());
-  a='المدارس: '+((db.schools||[]).length)+'\n'+(db.schools||[]).map(x=>'• '+x[0]+' — '+x[1]+' — '+x[5]).join('\n');
- }
- else if(has('تقرير','المانحين','المانح')){
-  if(scopeReq('donor_reports'))return chatBot(noScope());
-  const rep=db.donor_reports||[];a='تقارير المانحين: '+rep.length+'\n'+rep.map(x=>'• '+x[0]+' — '+x[1]+' — '+x[5]).join('\n');
- }
- else if(has('ميداني','مهامي','مهام')){
-  if(scopeReq('field_tasks'))return chatBot(noScope());
-  const ft=(db.field_tasks||[]).filter(x=>!x[1]||x[1]===(db.staff[0]||[])[0]||true);
-  a='المهام الميدانية: '+ft.length+'\n'+ft.map(x=>'• '+x[0]+' — '+x[3]+' — '+x[5]).join('\n');
- }
- else if(has('مؤشر','المؤشرات')){
-  if(scopeReq('indicators'))return chatBot(noScope());
-  a='المؤشرات: '+((db.indicators||[]).length)+'\n'+(db.indicators||[]).map(x=>'• '+x[0]+' — هدف '+x[2]+' — منجز '+x[3]+' ('+x[6]+')').join('\n');
- }
- else if(has('وش ناقص','ملخص','تنبيه','اليوم')){
-  const al=[];
-  (db.budgets||[]).forEach(b=>{const p=(+b[3]||0)/(+b[2]||1)*100;if(p>95)al.push('⚠️ تجاوز الميزانية: '+b[0])});
-  (db.stock||[]).forEach(r=>{if((+r[3]||0)<=(+r[6]||0))al.push('📦 مخزون منخفض: '+r[0])});
-  (db.leaves||[]).forEach(l=>{if(String(l[6]).includes('انتظار'))al.push('🌴 إجازة معلقة: '+l[0])});
-  (db.approvals||[]).forEach(x=>{if(String(x[6]).includes('انتظار'))al.push('✅ اعتماد معلق: '+x[0])});
-  (db.tasks||[]).forEach(x=>{if(String(x[5]).includes('متأخرة'))al.push('⏰ مهمة متأخرة: '+x[0])});
-  (db.prot_cases||[]).forEach(x=>{if(String(x[7]).includes('مفتوحة'))al.push('🛡️ حالة حماية مفتوحة: '+x[0])});
-  a=al.length?'اللي محتاج انتباهك:\n'+al.join('\n'):'كل شيء تحت السيطرة: لا تنبيهات عاجلة.';
- }
- else if(has('Help','مساعدة','ساعدني','ايش تسوي')){
-  a='أقدر أساعدك في: المشاريع، المستفيدين، الميزانية والمصروفات، المخزون، الاعتمادات، حالات الحماية والصحة، المدارس، تقارير المانحين، المؤشرات، وملخص «وش ناقص».';
- }
- else{
-  a='ما فهمت السؤال بالضبط. جرّب: «كم مشروع جاري؟» أو «وش ناقص؟» أو «المخزون المنخفض».';
- }
- setTimeout(()=>chatBot(a),250);
-}
-
 document.getElementById('u').innerHTML=Object.keys(ROLES).map(k=>`<option value="${k}">${ROLES[k][0]}</option>`).join('');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
