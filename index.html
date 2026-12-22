@@ -114,16 +114,18 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
  <h2>الأنظمة</h2>
  <div id="groups"></div>
  <div class="card"><h3>🗺️ مراحل التنفيذ حسب الوثيقة</h3>
-  <p class="sub"><b>الأولى — التأسيس:</b> قاعدة البيانات، الصلاحيات، لوحة الإدارة، المالية، الموارد البشرية، المشتريات، الأرشفة.</p>
-  <p class="sub"><b>الثانية — البرامج والرعاية:</b> المستفيدون والأسر، المشاريع، المانحون، المخازن والأصول، النقل.</p>
-  <p class="sub"><b>الثالثة — القطاعات:</b> التعليم، الصحة والتغذية، المياه والإصحاح، الحماية والصون، الأمن الغذائي وسبل العيش.</p>
-  <p class="sub"><b>الرابعة — التمكين الذكي:</b> المتابعة والتقييم والمساءلة، البوابات الخارجية، المساعد الذكي، التقارير والبيانات.</p>
+  <p class="sub"><b>الأولى — التأسيس:</b> قاعدة بيانات، صلاحيات، لوحة إدارة، محاسبة، موارد بشرية، حضور، مشتريات، أرشفة.</p>
+  <p class="sub"><b>الثانية — الرعاية والتنمية:</b> مستفيدات، حالات، مشاريع، متبرعون، مخازن وأصول ونقل.</p>
+  <p class="sub"><b>الثالثة — التعليم:</b> مدارس، أولياء أمور، مكتبة ميسرة، اختبارات، برايل.</p>
+  <p class="sub"><b>الرابعة — التمكين الذكي:</b> تطبيق الكفيفات، مساعد صوتي، رؤية وقراءة، تدريب وتوظيف وذكاء اصطناعي.</p>
  </div>
  <div class="card"><h3>🔒 الأمن والإتاحة الرقمية</h3>
-  <p class="sub">صلاحيات حسب الدور والمكتب والمشروع، سجل تدقيق لكل عملية، حماية خاصة لبيانات الأطفال والملفات الصحية وبلاغات الصون، ولا تُظهر بيانات المستفيدين للمتبرعين.</p>
-  <p class="sub">أسماء واضحة لكل زر، تباين عالٍ، تكبير خط، وضع ليلي، ويعمل التطبيق بدون إنترنت.</p>
+  <p class="sub">صلاحيات حسب الدور والفرع، سجل تدقيق، حماية خاصة لبيانات الطالبات والقاصرات والملفات الصحية والنفسية، ولا تُظهر بيانات المستفيدات للمتبرعين.</p>
+  <p class="sub">TalkBack و VoiceOver، أسماء واضحة لكل زر، تباين عالٍ، تكبير خط، تنبيهات صوتية، وعدم قراءة البيانات الحساسة بصوت مرتفع تلقائيًا.</p>
  </div>
- <div class="card"><p class="sub" style="margin-top:8px">عبس الذكية v1.0 — تطوير كريتيف ميديا</p></div>
+ <div class="card"><h3>🔊 المساعد الصوتي</h3><button class="btn btn3" onclick="readHome()">اسمع ملخص اللوحة</button>
+  <button class="btn btn2" onclick="backup()">⬇️ نسخة احتياطية</button>
+  <p class="sub" style="margin-top:8px">عبس الذكية v1.0 — تطوير كريتيف ميديا</p></div>
 </section>
 <section id="p-systems" class="page">
  <button class="btn btn2 btn-sm" onclick="openP('home')">↩ رجوع للوحة</button>
@@ -155,9 +157,10 @@ body.dark .mic{background:#123246;color:#bfe6ff;border-color:#1e4a66}
  <div class="card"><h3>حسابي</h3><p class="sub" id="meRole"></p>
   <button class="btn btn2" onclick="logout()">تسجيل الخروج</button></div>
  <div class="card"><h3>عن المنظومة</h3><p class="sub">عبس الذكية — الإصدار 1.0 · تطوير كريتيف ميديا</p>
-  <p class="sub">منظومة رقمية متكاملة لمنظمة عبس التنموية للمرأة والطفل (ADO): الإدارة والحوكمة والمالية والمشتريات والتعليم والصحة والحماية والمياه والأمن الغذائي والمتابعة والمانحون. نسخة تجريبية للعرض ببيانات افتراضية.</p></div>
+  <p class="sub">منظومة رقمية متكاملة لمنظمة عبس التنموية للمرأة والطفل (ADO): الإدارة والحوكمة والمحاسبة والمشتريات والتعليم والرعاية والتمكين. نسخة تجريبية للعرض ببيانات افتراضية.</p></div>
 </section>
 </main>
+<div class="voicebar"><button onclick="voiceAssistant()" aria-label="المساعد الصوتي">🎤 المساعد الصوتي</button><button onclick="blindMode()" aria-label="وضع الكفيفة">♿ وضع الكفيفة</button></div>
 <button class="fab" id="fab" aria-label="إضافة سريعة">+</button>
 <nav class="nav" id="nav"></nav>
 <div class="sheet" id="sheet"><div class="sheetbox"><h3>إضافة إلى…</h3><div id="sheetList"></div></div></div>
@@ -417,7 +420,6 @@ function openM(id,keep){
    ${warn?`<p class="sub" style="color:#b91c1c;margin-top:8px">${warn}</p>`:''}</div>
    <div class="card"><input placeholder="بحث..." oninput="renderList('${id}',this.value)" aria-label="بحث">
     <div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn3 btn-sm" onclick="exportCsv('${id}')">⬇️ Excel/CSV</button><button class="btn btn2 btn-sm" onclick="printReport('${id}')">🖨️ تقرير PDF</button></div></div>
-   ${id==='donor_reports'?`<div class="card"><h3>📄 توليد تقرير مانح رسمي</h3><label for="drSel">اختر التقرير</label><select id="drSel">${(db.donor_reports||[]).map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}</select><button class="btn" onclick="printDonorReport()">توليد التقرير (PDF)</button></div>`:''}
    ${id==='visits'?`<div class="card"><h3>🎙️ تسجيل صوتي للزيارة</h3><button class="btn" id="recBtn" onclick="toggleRec()">ابدأ التسجيل</button><div id="recList"></div></div>`:''}
    ${id==='benef'?`<div class="card"><h3>📎 مستندات ومرفقات</h3><input type="file" id="upf" accept="image/*,application/pdf" onchange="uploadFile(this)"><div id="fileList"></div></div>`:''}
    <div class="card" id="list_${id}"></div>`;
@@ -437,15 +439,12 @@ function buildForm(id){
  wrap.innerHTML=m.f.map((x,i)=>{
   const [lb,k,tp,req]=x;let inp;
   if(tp==='student'||tp==='benef'||tp==='emp')inp=`<input id="f_${k}" list="dl_stu" placeholder="${lb}">`;
-  else if(k==='prj'||k==='project')inp=`<input id="f_${k}" list="dl_prj" placeholder="${lb}">`;
-  else if(k==='who'||k==='benef')inp=`<input id="f_${k}" list="dl_ben" placeholder="${lb}">`;
-  else if(k==='sup'||k==='donor')inp=`<input id="f_${k}" list="dl_sup" placeholder="${lb}">`;
   else if(tp==='project'||tp==='supplier'||tp==='stock')inp=`<input id="f_${k}" list="dl_ref" placeholder="${lb}">`;
   else if(Array.isArray(tp))inp=`<select id="f_${k}">${tp.map(o=>`<option>${o}</option>`).join('')}</select>`;
   else if(tp==='textarea')inp=`<textarea id="f_${k}" placeholder="${lb}"></textarea>`;
   else inp=`<input id="f_${k}" type="${tp==='number'?'number':tp==='date'?'date':'text'}" placeholder="${lb}">`;
   return `<div><label for="f_${k}">${lb}${req?' *':''}</label>${inp}</div>`;
- }).join('')+`<datalist id="dl_stu">${(db.students||[]).map(r=>`<option value="${r[0]}">`).join('')}</datalist><datalist id="dl_prj">${(db.projects||[]).map(r=>`<option value="${r[0]}">`).join('')}${(db.projects||[]).map(r=>r[0]?`<option value="${r[0]}">`:'').join('')}</datalist><datalist id="dl_ben">${(db.benef||[]).map(r=>`<option value="${r[1]||r[0]}">`).join('')}</datalist><datalist id="dl_sup">${(db.suppliers||[]).map(r=>`<option value="${r[0]}">`).join('')}${(db.donors||[]).map(r=>`<option value="${r[0]}">`).join('')}</datalist><datalist id="dl_ref">${[...(db.projects||[]),...(db.suppliers||[]),...(db.stock||[])].map(r=>`<option value="${r[0]}">`).join('')}</datalist>`;
+ }).join('')+`<datalist id="dl_stu">${(db.students||[]).map(r=>`<option value="${r[0]}">`).join('')}</datalist><datalist id="dl_ref">${[...(db.projects||[]),...(db.suppliers||[]),...(db.stock||[])].map(r=>`<option value="${r[0]}">`).join('')}</datalist>`;
 }
 let editIdx=null;
 function openSheet(){document.getElementById('sheet').classList.add('on')}
@@ -484,32 +483,6 @@ function saveRow(id){
 function cancelEdit(id){editIdx=null;openM(id)}
 function editRow(id,i){editIdx=i;openM(id,true);const m=M[id];m.f.forEach((x,j)=>{const e=document.getElementById('f_'+x[1]);if(e)e.value=db[id][i][j]||''});}
 function delRow(id,i){if(!confirm('حذف السجل؟'))return;db[id].splice(i,1);saveDb();renderList(id,'');toast('تم الحذف')}
-function chainBtns(id,i,r){
- const st=String(r[r.length-1]||'');
- if(id==='needs'){
-  if(st==='قيد المراجعة')return `<button class="btn btn-sm" onclick="needDecide(${i},'معتمد')">اعتماد</button><button class="btn btn2 btn-sm" onclick="needDecide(${i},'مرفوض')">رفض</button>`;
-  if(st==='معتمد')return `<button class="btn btn-sm" onclick="needToPO(${i})">أمر شراء</button>`;
- }
- if(id==='contracts'&&st!=='مكتمل')return `<button class="btn btn-sm" onclick="poReceive(${i})">استلام</button>`;
- if(id==='receiving')return `<button class="btn btn-sm" onclick="recToInv(${i})">فاتورة</button>`;
- return '';
-}
-function needDecide(i,d){db.needs[i][8]=d;db.logs.unshift({t:'قرار على طلب احتياج '+db.needs[i][0]+': '+d,u:ROLES[role][0],date:new Date().toISOString().slice(0,10)});saveDb();renderList('needs','');toast('تم: '+d)}
-function needToPO(i){
- const n=db.needs[i];const no='PO-'+String(400+ (db.contracts||[]).length);
- db.contracts.unshift([no,n[1]||'',n[1]||'',n[5]||'',n[5]||'',new Date().toISOString().slice(0,10),'','',n[0]||'']);
- n[8]='قيد التوريد';saveDb();renderList('needs','');toast('صدر أمر الشراء '+no)
-}
-function poReceive(i){
- const c=db.contracts[i];const rec='أمين المخزن';
- db.receiving.unshift([c[0],c[1]||'',c[3]||'',c[3]||'',0,'مقبول',rec,new Date().toISOString().slice(0,10)]);
- c[8]='مكتمل';saveDb();renderList('contracts','');toast('تم تسجيل الاستلام لأمر '+c[0])
-}
-function recToInv(i){
- const r=db.receiving[i];const no='INV-'+String(900+(db.invoices||[]).length);
- db.invoices.unshift([no,r[1]||'',r[0]||'',r[2]||'',new Date().toISOString().slice(0,10),'','0','','مستحقة']);
- saveDb();renderList('receiving','');toast('أُنشئت الفاتورة '+no)
-}
 function renderList(id,q){
  const m=M[id];q=(q||'').trim();const rows=(db[id]||[]).filter(r=>!q||r.join(' ').includes(q));const el=document.getElementById('list_'+id);if(!el)return;
  el.innerHTML=rows.map(r=>{
@@ -519,7 +492,7 @@ function renderList(id,q){
   if(id==='budgets'){const rem=(+r[2]||0)-(+r[3]||0);rest+=` • المتبقي: ${rem.toLocaleString()}`;last=rem<0?'تجاوز':'ضمن الميزانية'}
   if(id==='payroll'){last='الصافي '+r[6]}
   const cls=/مرفوض|ناقص|متوقف|تجاوز|наруш/.test(String(last))?'b':/انتظار|جديد|ناقصة|مسودة|قيد/.test(String(last))?'w':'i';
-  return `<div class="row"><div class="g"><b>${first}</b><small>${rest}</small></div><span class="tag ${cls}">${last||''}</span>${chainBtns(id,i,r)}<button class="btn btn3 btn-sm" onclick="speak('${first}')" aria-label="اقرأ">🔊</button><button class="btn btn3 btn-sm" onclick="editRow('${id}',${i})" aria-label="تعديل">✏️</button><button class="btn btn2 btn-sm" onclick="delRow('${id}',${i})" aria-label="حذف">🗑</button></div>`;
+  return `<div class="row"><div class="g"><b>${first}</b><small>${rest}</small></div><span class="tag ${cls}">${last||''}</span><button class="btn btn3 btn-sm" onclick="speak('${first}')" aria-label="اقرأ">🔊</button><button class="btn btn3 btn-sm" onclick="editRow('${id}',${i})" aria-label="تعديل">✏️</button><button class="btn btn2 btn-sm" onclick="delRow('${id}',${i})" aria-label="حذف">🗑</button></div>`;
  }).join('')||'<p class="sub">لا توجد بيانات</p>';
 }
 function renderHome(){
@@ -579,7 +552,7 @@ function voiceAssistant(){
  };
  r.onerror=()=>toast('تعذر الإدخال الصوتي');r.start();
 }
-function blindMode(){document.body.classList.add('big');speak('تم تفعيل الإتاحة. كل الأزرار تُقرأ بصوت واضح، وزاد حجم الخط.');toast('الإتاحة مفعّل')}
+function blindMode(){document.body.classList.add('big');speak('تم تفعيل وضع الكفيفة. كل الأزرار تُقرأ بصوت واضح، وزاد حجم الخط.');toast('وضع الكفيفة مفعّل')}
 function renderNotifs(){document.getElementById('notifList').innerHTML=db.notifs.map(n=>`<div class="row"><div class="g"><b>${n.t}</b><small>${n.date} — ${n.d}</small></div></div>`).join('')||'<p class="sub">لا إشعارات</p>'}
 function toggleBig(){document.body.classList.toggle('big');toast('تم تغيير حجم الخط')}
 function toggleDark(){document.body.classList.toggle('dark');toast('تم تغيير الوضع')}
@@ -591,22 +564,6 @@ function printReport(id){
  const m=M[id];const w=window.open('','_blank');
  const rows=(db[id]||[]).map(r=>'<tr>'+r.map(c=>`<td>${String(c??'')}</td>`).join('')+'</tr>').join('');
  w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${m.t}</title><style>body{font-family:Tahoma;padding:26px;color:#0a2433}h1{color:#0b6fa8;font-size:18px;margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}th,td{border:1px solid #9cc7dd;padding:6px;text-align:right}th{background:#1e9bd7;color:#fff}.h{display:flex;align-items:center;gap:10px;border-bottom:3px solid #1e9bd7;padding-bottom:8px}img{width:64px}.f{margin-top:18px;font-size:12px;color:#526b7a}</style><body><div class="h"><img src="icon-512.png"><div><h1>منظمة عبس التنموية للمرأة والطفل — ADO</h1><div>${m.t}</div></div></div><table><tr>${m.f.map(x=>`<th>${x[0]}</th>`).join('')}</tr>${rows||'<tr><td colspan="9">لا توجد بيانات</td></tr>'}</table><div class="f">تاريخ التقرير: ${new Date().toLocaleDateString('ar-YE')} — عبس الذكية 1.0 · تطوير كريتيف ميديا</div><br><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></body></html>`);w.document.close();toast('جهز التقرير — اطبع أو احفظ PDF')
-}
-function printDonorReport(){
- const i=+((document.getElementById('drSel')||{}).value||0);const r=(db.donor_reports||[])[i]||[];
- const p=(db.projects||[]).find(x=>x[0]===r[2])||[];
- const acts=(db.activities||[]).filter(a=>a[1]===r[2]);
- const ind=(db.indicators||[]).filter(x=>x[1]===r[2]);
- const w=window.open('','_blank');
- w.document.write(`<html dir="rtl" lang="ar"><meta charset="utf-8"><title>${r[0]||'تقرير'}</title><style>body{font-family:Tahoma;padding:30px;color:#0a2433}h1{color:#0f9b6c;font-size:20px;margin:2px 0}h2{font-size:16px;border-bottom:2px solid #0f9b6c;padding-bottom:6px;margin-top:22px}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}th,td{border:1px solid #9ed9c1;padding:7px;text-align:right}th{background:#0f9b6c;color:#fff}.h{display:flex;gap:12px;align-items:center;border-bottom:3px solid #0f9b6c;padding-bottom:10px}img{width:72px}.f{margin-top:26px;font-size:12px;color:#526b7a}</style><body>
- <div class="h"><img src="icon-512.png"><div><h1>منظمة عبس التنموية للمرأة والطفل (ADO)</h1><div>تأسست 1996 — صنعاء · عدن · الحديدة · حجة · ريمة · تعز</div></div></div>
- <h2>${r[0]||'تقرير المانح'}</h2>
- <table><tr><th>المانح</th><td>${r[1]||''}</td></tr><tr><th>المشروع</th><td>${r[2]||''}</td></tr><tr><th>نوع التقرير</th><td>${r[3]||''}</td></tr><tr><th>المحافظة</th><td>${p[3]||''}</td></tr><tr><th>القطاع</th><td>${p[2]||''}</td></tr><tr><th>قيمة المشروع</th><td>${p[8]||''} ${p[9]||''}</td></tr><tr><th>المستفيدون</th><td>${p[12]||''}</td></tr><tr><th>نسبة الإنجاز</th><td>${p[13]||''}</td></tr><tr><th>تاريخ التسليم</th><td>${r[6]||''}</td></tr></table>
- <h2>أهم النتائج</h2><p>${r[4]||''}</p>
- <h2>الأنشطة المنفذة</h2><table><tr><th>النشاط</th><th>المكان</th><th>التاريخ</th><th>المشاركون</th></tr>${acts.map(a=>`<tr><td>${a[0]}</td><td>${a[3]}</td><td>${a[4]}</td><td>${a[6]}</td></tr>`).join('')||'<tr><td colspan="4">—</td></tr>'}</table>
- <h2>المؤشرات</h2><table><tr><th>المؤشر</th><th>الهدف</th><th>المنجز</th><th>التقييم</th></tr>${ind.map(x=>`<tr><td>${x[0]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[6]}</td></tr>`).join('')||'<tr><td colspan="4">—</td></tr>'}</table>
- <div class="f">تاريخ التقرير: ${new Date().toLocaleDateString('ar-YE')} — عبس الذكية v1.0</div><br><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></body></html>`);
- w.document.close();toast('جهّز التقرير — اطبع أو احفظ PDF');
 }
 /* attachments / recordings */
 let mediaRec=null,chunks=[];
@@ -670,9 +627,8 @@ function renderStudentPage(el){
 function st(t,d){speak(t+'. '+d)}
 function stReq(t,d){const date=new Date().toISOString().slice(0,10);db.notifs.unshift({t:'طلب من الطالبة: '+t,d:d+' — '+date,date:date});db.services.unshift([(db.students[0]||['طالبة'])[0],t,d,1,'',date,'الطالبة','مقدمة']);saveDb();renderNotifs();toast('تم إرسال '+t)}
 function emerg(){const date=new Date().toISOString().slice(0,10);db.emergency.unshift([(db.students[0]||['طالبة'])[0],'استغاثة','','الموقع مشترك بموافقة','',date,'الطالبة','جديد']);db.notifs.unshift({t:'🆘 استغاثة',d:'من '+(db.students[0]||['طالبة'])[0]+' — '+date,date:date});saveDb();speak('تم إرسال تنبيه الاستغاثة')}
-
-document.getElementById('sheet').onclick=e=>{if(e.target.id==='sheet')e.currentTarget.classList.remove('on')};
 document.getElementById('u').innerHTML=Object.keys(ROLES).map(k=>`<option value="${k}">${ROLES[k][0]}</option>`).join('');
+document.getElementById('sheet').onclick=e=>{if(e.target.id==='sheet')e.currentTarget.classList.remove('on')};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 
